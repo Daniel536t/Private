@@ -3,6 +3,7 @@ module mmt_v3::vuln_report;
 use sui::event;
 use sui::table::{Self, Table};
 use sui::tx_context::{Self as tx_context, TxContext};
+use mmt_v3::app; // for AdminCap
 
 public struct SecurityCenter has key, store {
     id: UID,
@@ -28,7 +29,7 @@ public struct ReportSubmitted has copy, drop, store {
     severity: u8,
 }
 
-fun init(ctx: &mut TxContext) {
+fun init_center(ctx: &mut TxContext) {
     let center = SecurityCenter {
         id: object::new(ctx),
         next_report_id: 0,
@@ -36,6 +37,10 @@ fun init(ctx: &mut TxContext) {
     };
     transfer::share_object(center);
 }
+
+/// Admin-gated initializer to create and share the on-chain SecurityCenter.
+/// This is intended to be called once after publish by the holder of AdminCap.
+public entry fun init_security_center(_: &app::AdminCap, ctx: &mut TxContext) { init_center(ctx) }
 
 public fun submit(
     center: &mut SecurityCenter,
