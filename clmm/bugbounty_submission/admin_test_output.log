@@ -1,0 +1,241 @@
+INCLUDING DEPENDENCY Bridge
+INCLUDING DEPENDENCY SuiSystem
+INCLUDING DEPENDENCY Sui
+INCLUDING DEPENDENCY MoveStdlib
+BUILDING mmt_v3
+warning[W09001]: unused alias
+  ┌─ ./sources/tests/integer-mate/full_math_u128_test.move:5:5
+  │
+5 │     Self,
+  │     ^^^^ Unused 'use' of alias 'full_math_u128'. Consider removing it
+  │
+  = This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W02021]: duplicate alias
+  ┌─ ./sources/security/gate.move:8:22
+  │
+8 │ use sui::tx_context::TxContext;
+  │                      ^^^^^^^^^ Unnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09013]: unused mutable reference '&mut'
+   ┌─ ./sources/tests/security/unauthorized_init_report.move:44:74
+   │
+44 │     let mut center = test_scenario::take_shared<reports::SecurityCenter>(&mut scenario);
+   │                                                                          ^^^^^^^^^^^^^ Mutable reference is never used mutably, consider switching to an immutable reference '&' instead
+   │
+   = This warning can be suppressed with '#[allow(unused_mut_ref)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09001]: unused alias
+  ┌─ ./sources/security/fixed_pool.move:3:19
+  │
+3 │ use mmt_v3::app::{Self, AdminCap};
+  │                   ^^^^ Unused 'use' of alias 'app'. Consider removing it
+  │
+  = This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W02021]: duplicate alias
+  ┌─ ./sources/security/fixed_pool.move:7:31
+  │
+7 │ use sui::tx_context::{Self as tx_context, TxContext};
+  │                               ^^^^^^^^^^ Unnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W02021]: duplicate alias
+  ┌─ ./sources/security/fixed_pool.move:7:43
+  │
+7 │ use sui::tx_context::{Self as tx_context, TxContext};
+  │                                           ^^^^^^^^^ Unnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09012]: unused 'mut' modifiers
+    ┌─ ./sources/storage/pool.move:327:17
+    │
+327 │         let mut enabled = df::borrow_mut<vector<u8>, bool>(
+    │             --- ^^^^^^^ The variable 'enabled' is never used mutably
+    │             │    
+    │             Consider removing the 'mut' declaration here
+    │
+    = This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09012]: unused 'mut' modifiers
+    ┌─ ./sources/storage/pool.move:357:17
+    │
+357 │         let mut paused = df::borrow_mut<vector<u8>, bool>(
+    │             --- ^^^^^^ The variable 'paused' is never used mutably
+    │             │    
+    │             Consider removing the 'mut' declaration here
+    │
+    = This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W04037]: deprecated usage
+    ┌─ ./sources/storage/pool.move:804:34
+    │
+804 │             let min_time = math::min(current_time, reward_info.ended_at_seconds);
+    │                                  ^^^ The 'sui::math::min' member of the module 'sui::math' is deprecated. It is deprecated since its whole module is marked deprecated: Use the each integer type's individual module instead, e.g. `std::u64`
+    │
+    = This warning can be suppressed with '#[allow(deprecated_usage)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W04037]: deprecated usage
+    ┌─ ./sources/storage/pool.move:890:38
+    │
+890 │     balance::split<X>(balance, math::min(amount, balance_val))
+    │                                      ^^^ The 'sui::math::min' member of the module 'sui::math' is deprecated. It is deprecated since its whole module is marked deprecated: Use the each integer type's individual module instead, e.g. `std::u64`
+    │
+    = This warning can be suppressed with '#[allow(deprecated_usage)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09003]: unused assignment
+    ┌─ ./sources/utils/liquidity_math.move:213:9
+    │
+213 │     let mut fix_coin_a = true;
+    │         ^^^^^^^^^^^^^^ Unused assignment for variable 'fix_coin_a'. Consider removing, replacing with '_', or prefixing with '_' (e.g., '_fix_coin_a')
+    │
+    = This warning can be suppressed with '#[allow(unused_assignment)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09001]: unused alias
+  ┌─ ./sources/tests/security/security_test.move:7:32
+  │
+7 │ use sui::test_scenario::{Self, Scenario};
+  │                                ^^^^^^^^ Unused 'use' of alias 'Scenario'. Consider removing it
+  │
+  = This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W02021]: duplicate alias
+  ┌─ ./sources/tests/security/security_test.move:8:10
+  │
+8 │ use sui::tx_context;
+  │          ^^^^^^^^^^ Unnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09001]: unused alias
+  ┌─ ./sources/tests/security/security_test.move:8:10
+  │
+8 │ use sui::tx_context;
+  │          ^^^^^^^^^^ Unused 'use' of alias 'tx_context'. Consider removing it
+  │
+  = This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09013]: unused mutable reference '&mut'
+   ┌─ ./sources/tests/security/security_test.move:23:65
+   │
+23 │     let mut center = test_scenario::take_shared<SecurityCenter>(&mut scenario);
+   │                                                                 ^^^^^^^^^^^^^ Mutable reference is never used mutably, consider switching to an immutable reference '&' instead
+   │
+   = This warning can be suppressed with '#[allow(unused_mut_ref)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W04037]: deprecated usage
+   ┌─ ./sources/actions/admin.move:87:30
+   │
+87 │     let min_amount_x = math::min(amount_x, pool::protocol_fee_x(pool));
+   │                              ^^^ The 'sui::math::min' member of the module 'sui::math' is deprecated. It is deprecated since its whole module is marked deprecated: Use the each integer type's individual module instead, e.g. `std::u64`
+   │
+   = This warning can be suppressed with '#[allow(deprecated_usage)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W04037]: deprecated usage
+   ┌─ ./sources/actions/admin.move:88:30
+   │
+88 │     let min_amount_y = math::min(amount_y, pool::protocol_fee_y(pool));
+   │                              ^^^ The 'sui::math::min' member of the module 'sui::math' is deprecated. It is deprecated since its whole module is marked deprecated: Use the each integer type's individual module instead, e.g. `std::u64`
+   │
+   = This warning can be suppressed with '#[allow(deprecated_usage)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W02021]: duplicate alias
+  ┌─ ./sources/security/vuln_report.move:5:31
+  │
+5 │ use sui::tx_context::{Self as tx_context, TxContext};
+  │                               ^^^^^^^^^^ Unnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W02021]: duplicate alias
+  ┌─ ./sources/security/vuln_report.move:5:43
+  │
+5 │ use sui::tx_context::{Self as tx_context, TxContext};
+  │                                           ^^^^^^^^^ Unnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[Lint W99010]: unnecessary `entry` on a `public` function
+   ┌─ ./sources/security/vuln_report.move:43:8
+   │
+43 │ public entry fun init_security_center(_: &app::AdminCap, ctx: &mut TxContext) { init_center(ctx) }
+   │        ^^^^^ `entry` on `public` functions limits composability as it adds restrictions, e.g. the type of each return value must have `drop`. `entry` on `public` is only meaningful in niche scenarios.
+   │
+   = `public` functions can be called from PTBs. `entry` can be used to allow non-`public` functions to be called from PTBs, but it adds restrictions on the usage of input arguments and on the type of return values. Unless this `public` function interacts with an intricate set of other `entry` functions, the `entry` modifier should be removed.
+   = This warning can be suppressed with '#[allow(lint(public_entry))]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09012]: unused 'mut' modifiers
+   ┌─ ./sources/tests/security/admin_negative_tests.move:27:13
+   │
+27 │     let mut p = create_pool::new<SUI, USDC>(&mut cfg, 100, &ver, test_scenario::ctx(&mut scenario));
+   │         --- ^ The variable 'p' is never used mutably
+   │         │    
+   │         Consider removing the 'mut' declaration here
+   │
+   = This warning can be suppressed with '#[allow(unused_let_mut)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09002]: unused variable
+   ┌─ ./sources/tests/security/admin_negative_tests.move:35:9
+   │
+35 │     let old_rate = pool::swap_fee_rate<SUI, USDC>(&pool_obj);
+   │         ^^^^^^^^ Unused local variable 'old_rate'. Consider removing or prefixing with an underscore: '_old_rate'
+   │
+   = This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09013]: unused mutable reference '&mut'
+   ┌─ ./sources/tests/security/admin_negative_tests.move:55:74
+   │
+55 │     let mut center = test_scenario::take_shared<reports::SecurityCenter>(&mut scenario);
+   │                                                                          ^^^^^^^^^^^^^ Mutable reference is never used mutably, consider switching to an immutable reference '&' instead
+   │
+   = This warning can be suppressed with '#[allow(unused_mut_ref)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09005]: dead or unreachable code
+    ┌─ ./sources/integer-mate/i128.move:165:5
+    │  
+165 │ ╭     if (is_neg(v)) {
+166 │ │         return i64::neg_from((abs_u128(v) as u64))
+167 │ │     } else {
+168 │ │         return i64::from((abs_u128(v) as u64))
+169 │ │     }
+    │ ╰─────^ Any code after this expression will not be reached
+    │  
+    = This warning can be suppressed with '#[allow(dead_code)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W09005]: dead or unreachable code
+    ┌─ ./sources/integer-mate/i128.move:173:5
+    │  
+173 │ ╭     if (is_neg(v)) {
+174 │ │         return i32::neg_from((abs_u128(v) as u32))
+175 │ │     } else {
+176 │ │         return i32::from((abs_u128(v) as u32))
+177 │ │     }
+    │ ╰─────^ Any code after this expression will not be reached
+    │  
+    = This warning can be suppressed with '#[allow(dead_code)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W02021]: duplicate alias
+  ┌─ ./sources/security/fixed_admin.move:7:31
+  │
+7 │ use sui::tx_context::{Self as tx_context, TxContext};
+  │                               ^^^^^^^^^^ Unnecessary alias 'tx_context' for module 'sui::tx_context'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[W02021]: duplicate alias
+  ┌─ ./sources/security/fixed_admin.move:7:43
+  │
+7 │ use sui::tx_context::{Self as tx_context, TxContext};
+  │                                           ^^^^^^^^^ Unnecessary alias 'TxContext' for module member 'sui::tx_context::TxContext'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+Running Move unit tests
+[ PASS    ] mmt_v3::admin_negative_tests::attacker_can_set_swap_fee_rate_and_record_report
+Test result: OK. Total tests: 1; passed: 1; failed: 0
+Please report feedback on the linter warnings at https://forums.sui.io
+
