@@ -31,13 +31,7 @@ public fun attacker_cannot_set_fee_via_safe_wrapper() {
     let acl = app::create_acl_for_testing(test_scenario::ctx(&mut scenario));
     let mut pool_obj = th::take_pool<SUI, USDC>(&mut scenario);
 
-    fixed_admin::set_swap_fee_rate_safe<SUI, USDC>(
-        &acl,
-        &mut pool_obj,
-        500,
-        &ver,
-        test_scenario::ctx(&mut scenario),
-    );
+    fixed_admin::set_swap_fee_rate_safe<SUI, USDC>(&acl, &mut pool_obj, 500, &ver, owner, test_scenario::ctx(&mut scenario));
 
     th::return_pool<SUI, USDC>(pool_obj);
     app::destroy_acl_for_testing(acl);
@@ -53,7 +47,12 @@ public fun attacker_cannot_initialize_via_wrapper() {
     let mut scenario = test_scenario::begin(owner);
     let ver = th::take_version(test_scenario::ctx(&mut scenario));
 
-    create_pool_<SUI, USDC>(100, 0, false, &ver, &mut scenario);
+    th::setup(test_scenario::ctx(&mut scenario));
+    test_scenario::next_tx(&mut scenario, owner);
+    let mut cfg = th::take_config(&mut scenario);
+    let mut p0 = create_pool::new<SUI, USDC>(&mut cfg, 100, &ver, test_scenario::ctx(&mut scenario));
+    pool::transfer<SUI, USDC>(p0);
+    th::return_config(cfg);
 
     test_scenario::next_tx(&mut scenario, attacker);
     let mut p = th::take_pool<SUI, USDC>(&mut scenario);
@@ -61,11 +60,5 @@ public fun attacker_cannot_initialize_via_wrapper() {
 
     // Attacker lacks AdminCap and cannot use wrapper; this call is expected to abort
     // (In real fix, pool::initialize itself would be gated)
-    fixed_pool::initialize_with_auth<SUI, USDC>(
-        &app::create_for_testing(test_scenario::ctx(&mut scenario)), // Wrong cap owner
-        &mut p,
-        583337266871351588,
-        &clk,
-        &ver,
-    );
+    fixed_pool::initialize_with_auth<SUI, USDC>(&app::create_for_testing(test_scenario::ctx(&mut scenario)), &mut p, 583337266871351588, &clk, &ver, owner, test_scenario::ctx(&mut scenario));
 }
